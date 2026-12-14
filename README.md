@@ -44,10 +44,15 @@ functionality:
   that will be embedded in the custom firmware built by the ipxebuilder. This
   template is rendered in runtime by the builder script
   (default `/bin/embed.ipxe.j2`)
-- `IPXE_RELEASE_BRANCH` the iPXE source code should be pulled from this branch
-  , only relevant when `IPXE_BUILD_FROM_REPO` is `true` (default `v1.21.1`)
+- `IPXE_RELEASE_BRANCH` the iPXE source code should be pulled from this branch,
+  tag or commit, only relevant when `IPXE_BUILD_FROM_REPO` is `true`
+  (default `9261ebe38af0c0b38ac332adeec125a518845013`)
 - `IPXE_ENABLE_IPV6` build the iPXE firmware with IPV6 support enabled `false`
-- `IPXE_ENABLE_HTTPS` build the iPXE firmware with TLS support enabled `false`
+- `IPXE_ENABLE_TLS` build the iPXE firmware with TLS support enabled
+  (default: `false`). Takes precedence over `IPXE_TLS_SETUP` if both are set
+- `IPXE_TLS_SETUP` fallback for `IPXE_ENABLE_TLS`, used only when
+  `IPXE_ENABLE_TLS` is unset or empty (default: `false`). The variable name
+  comes from ironic-image conventions
 - `IPXE_CUSTOM_FIRMWARE_DIR` output location for the build process
   (default: `/shared/custom_ipxe_firmware`)
 - `IPXE_CERT_FILE` expected location of the TLS certificate used during build
