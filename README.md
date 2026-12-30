@@ -7,8 +7,7 @@ This repository contains source code for the following container images.
 This directory provides the ability to build an OCI container that:
 
 - Provides customizable custom IPXE firmware building functionality.
-
-- Ability to either build IPXE firmware from an already existing cash.
+- Ability to either build IPXE firmware from an already existing cache.
 - Ability to pull IPXE firmware source code and build the firmware based
   on that.
 - Embed custom IPXE script in the firmware.
@@ -20,7 +19,7 @@ This directory provides the ability to build an OCI container that:
   provide relevant certificate and certificate key files e.g. via a mounted
   volume.
 - If the ipxe-builder is instructed to build from existing iPXE source code
-  cache, then the cahce has to be provided e.g. via a mounted volume.
+  cache, then the cache has to be provided e.g. via a mounted volume.
 - In order to get a usable output the user needs to mount a directory
   where the iPXE builder script can put the build outputs.
 
@@ -32,8 +31,8 @@ via run-time environment variables.
 The following environment variables can be passed in to customize run-time
 functionality:
 
-- BUILD_FROM_CACHE` - specifies whether the ipxebuilder should build
-  the firmware from a local directory or not. (default `true`)
+- `BUILD_FROM_CACHE` - specifies whether the ipxebuilder should build the
+  firmware from a local directory or not. (default `true`)
 - `IPXE_BUILD_FROM_REPO` specifies whether the ipxebuilder should build
   from a remote git repo. (default `false`)
 - `IPXE_SHARED_FIRMWARE_SOURCE` path to the iPXE source directory
@@ -65,21 +64,21 @@ functionality:
 
 FakeIPA is a tool to help test ironic scalability.
 
-FakeIPA simulate the IPA by:
+FakeIPA simulates the IPA by:
 
 - Running an API server with the needed real IPA endpoint.
-- Send back fake inspection data when requested.
-- Lookup the node and save tokens.
-- Heartbeating to Ironic API with several threads looping over
-  a queue of fake agents.
-- Faking the sync/async commands needed by ironic to inspect,
-  clean and provision a node.
+- Sending back fake inspection data when requested.
+- Looking up the node and saving tokens.
+- Heartbeating to Ironic API with several threads looping over a queue of fake
+  agents.
+- Faking the sync/async commands needed by ironic to inspect, clean and
+  provision a node.
 
 ## Keepalived
 
 Keepalived container used in Ironic deployments. Keepalived is used to
 provide fixed IP address for Ironic in such a manner that even after pivoting
-operations the IP of Ironic stays persistent.
+operations, the IP of Ironic stays persistent.
 
 [Keepalived documentation](https://www.keepalived.org/manpage.html)
 
